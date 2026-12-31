@@ -1,23 +1,116 @@
 
-import time
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة حبيبتي ❤️</title>
 
-password = "2027"
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(135deg,#16002c,#6b075b,#17002d);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+}
+.card {
+ width:90%;
+ max-width:420px;
+ padding:30px 20px;
+ background:#ffffff16;
+ border:1px solid #ffffff44;
+ border-radius:25px;
+ box-shadow:0 0 35px #ff4da655;
+ backdrop-filter:blur(10px);
+}
+h1 {color:#ff8bc9}
+input,button {
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ margin-top:15px;
+ font-size:17px;
+}
+button {
+ background:#ff4da6;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+#surprise {display:none}
+.heart {
+ position:absolute;
+ color:#ff6bb5;
+ animation:fall 5s linear infinite;
+}
+@keyframes fall {
+ from {transform:translateY(-100px) rotate(0)}
+ to {transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
 
-print("❤️ أهلاً بيكي يا أجمل حاجة في حياتي ❤️")
-print("🔐 ادخلي الباسورد عشان تشوفي المفاجأة")
+<body>
 
-user_password = input("Password: ")
+<div class="card" id="login">
+<h1>❤️ أهلاً يا حبيبتي ❤️</h1>
+<p>عندي ليكي مفاجأة صغيرة بمناسبة رأس السنة 🎁</p>
+<p>اكتبي الباسورد عشان تشوفيها 🥹</p>
 
-if user_password == password:
-    print("\n❤️ جاري فتح المفاجأة...")
-    time.sleep(2)
+<input id="pass" type="password" placeholder="اكتبي الباسورد هنا">
+<button onclick="openGift()">افتحي المفاجأة ❤️</button>
+<p id="error"></p>
+</div>
 
-    print("\n🎆 Happy New Year 🎆")
-    print("كل سنة وانتي حبيبتي وأجمل حاجة في عمري ❤️")
-    print("يا رب السنة الجديدة تكون مليانة فرحة ليكي")
-    print("وأفضل معاكي في كل سنة وكل يوم 🥹")
-    print("انتي مش مجرد حبيبتي، انتي دنيتي كلها ❤️")
-    print("بحبك يا أجمل بداية ونهاية لكل سنة 💍")
+<div class="card" id="surprise">
+<h1>🎆 Happy New Year 🎆</h1>
+<h2>كل سنة وانتي حبيبتي ❤️</h2>
 
-else:
-    print("\n❌ الباسورد غلط يا قمر 😂")
+<p>
+مع بداية سنة جديدة، عايز أقولك إن وجودك في حياتي
+هو أجمل هدية ربنا رزقني بيها.
+</p>
+
+<p>
+يا رب كل سنينك تكون فرحة وسعادة،
+وأفضل دايماً سبب في ضحكتك ❤️
+</p>
+
+<h2>بحبك يا أجمل حاجة في حياتي 🥹💍</h2>
+
+<p>❤️ 2027 ❤️</p>
+</div>
+
+<script>
+function openGift() {
+ let password = document.getElementById("pass").value;
+
+ if(password === "2027") {
+  document.getElementById("login").style.display="none";
+  document.getElementById("surprise").style.display="block";
+ } else {
+  document.getElementById("error").innerText="الباسورد غلط يا حبيبتي 😂❤️";
+ }
+}
+
+for(let i=0;i<25;i++){
+ let heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML="❤️";
+ heart.style.left=Math.random()*100+"%";
+ heart.style.animationDelay=Math.random()*5+"s";
+ heart.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>

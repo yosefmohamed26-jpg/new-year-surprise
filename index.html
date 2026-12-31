@@ -4,55 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مفاجأة حبيبتي ❤️</title>
+<title>مفاجأة خوخة ❤️</title>
 
 <style>
 * {box-sizing:border-box}
+
 body {
  margin:0;
  min-height:100vh;
- background:linear-gradient(135deg,#16002c,#6b075b,#17002d);
+ background:linear-gradient(135deg,#190020,#720044,#24002e);
  color:white;
  font-family:Arial,sans-serif;
- text-align:center;
  display:flex;
- justify-content:center;
  align-items:center;
+ justify-content:center;
+ text-align:center;
  overflow:hidden;
 }
+
 .card {
  width:90%;
- max-width:420px;
- padding:30px 20px;
- background:#ffffff16;
- border:1px solid #ffffff44;
+ max-width:430px;
+ padding:30px 22px;
+ background:#ffffff18;
+ border:1px solid #ffffff40;
  border-radius:25px;
  box-shadow:0 0 35px #ff4da655;
- backdrop-filter:blur(10px);
+ animation:show 1.5s ease;
 }
-h1 {color:#ff8bc9}
+
+@keyframes show {
+ from {opacity:0;transform:translateY(35px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+h1 {color:#ff9bcf}
+p {line-height:2;font-size:17px}
+
 input,button {
  width:100%;
- padding:14px;
+ padding:15px;
  border:0;
  border-radius:12px;
  margin-top:15px;
  font-size:17px;
 }
+
 button {
  background:#ff4da6;
  color:white;
  font-weight:bold;
  cursor:pointer;
 }
-#surprise {display:none}
+
+#message {display:none}
+
 .heart {
- position:absolute;
- color:#ff6bb5;
- animation:fall 5s linear infinite;
+ position:fixed;
+ top:-30px;
+ animation:fall 6s linear infinite;
+ pointer-events:none;
 }
+
 @keyframes fall {
- from {transform:translateY(-100px) rotate(0)}
  to {transform:translateY(110vh) rotate(360deg)}
 }
 </style>
@@ -61,55 +75,101 @@ button {
 <body>
 
 <div class="card" id="login">
-<h1>❤️ أهلاً يا حبيبتي ❤️</h1>
-<p>عندي ليكي مفاجأة صغيرة بمناسبة رأس السنة 🎁</p>
-<p>اكتبي الباسورد عشان تشوفيها 🥹</p>
 
-<input id="pass" type="password" placeholder="اكتبي الباسورد هنا">
-<button onclick="openGift()">افتحي المفاجأة ❤️</button>
+<h1>❤️ استني يا خوخة ❤️</h1>
+
+<p>
+قبل ما تدخلي، عايز أقولك إن فيه حد
+بيحبك جداً وعايز يشوف ضحكتك دايماً 🥹
+</p>
+
+<p>المفاجأة دي معمولة مخصوص عشانك 🎁</p>
+
+<input type="password" id="pass"
+placeholder="اكتبي الباسورد 🔐">
+
+<button onclick="openGift()">
+افتحي قلبي ❤️
+</button>
+
 <p id="error"></p>
+
 </div>
 
-<div class="card" id="surprise">
-<h1>🎆 Happy New Year 🎆</h1>
-<h2>كل سنة وانتي حبيبتي ❤️</h2>
+<div class="card" id="message">
+
+<h1>يا أجمل خوخة في الدنيا ❤️</h1>
 
 <p>
-مع بداية سنة جديدة، عايز أقولك إن وجودك في حياتي
-هو أجمل هدية ربنا رزقني بيها.
+مش عارف أبدأ كلامي منين،
+بس عارف إن وجودك في حياتي
+من أجمل الحاجات اللي حصلتلي.
 </p>
 
 <p>
-يا رب كل سنينك تكون فرحة وسعادة،
-وأفضل دايماً سبب في ضحكتك ❤️
+انتي الضحكة اللي بتيجي في بالي من غير سبب،
+والشخص اللي نفسي أشوفه مبسوط طول الوقت.
 </p>
 
-<h2>بحبك يا أجمل حاجة في حياتي 🥹💍</h2>
+<p>
+ومع بداية سنة جديدة،
+بتمنى من قلبي إن ربنا يحققلك كل اللي نفسك فيه،
+ويبعد عنك أي زعل أو وجع.
+</p>
 
-<p>❤️ 2027 ❤️</p>
+<p>
+نفسي كل سنة نكون مع بعض،
+ونعيش ذكريات حلوة،
+ونفضل سبب فرحة لبعض ❤️
+</p>
+
+<h2>كل سنة وانتي حبيبتي 🥹</h2>
+
+<h2>بحبك يا خوخة ❤️</h2>
+
+<p>🎆 Happy New Year 2027 🎆</p>
+
 </div>
 
 <script>
+
 function openGift() {
+
  let password = document.getElementById("pass").value;
 
  if(password === "2027") {
+
   document.getElementById("login").style.display="none";
-  document.getElementById("surprise").style.display="block";
+
+  document.getElementById("message").style.display="block";
+
  } else {
-  document.getElementById("error").innerText="الباسورد غلط يا حبيبتي 😂❤️";
+
+  document.getElementById("error").innerText=
+  "الباسورد غلط يا خوخة 😂❤️";
+
  }
+
 }
 
-for(let i=0;i<25;i++){
- let heart=document.createElement("div");
- heart.className="heart";
- heart.innerHTML="❤️";
- heart.style.left=Math.random()*100+"%";
- heart.style.animationDelay=Math.random()*5+"s";
- heart.style.fontSize=(15+Math.random()*20)+"px";
- document.body.appendChild(heart);
+for(let i=0;i<30;i++){
+
+ let h=document.createElement("div");
+
+ h.className="heart";
+
+ h.innerHTML="❤️";
+
+ h.style.left=Math.random()*100+"%";
+
+ h.style.animationDelay=Math.random()*6+"s";
+
+ h.style.fontSize=(15+Math.random()*20)+"px";
+
+ document.body.appendChild(h);
+
 }
+
 </script>
 
 </body>
